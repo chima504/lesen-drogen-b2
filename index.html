@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Lesen B2-المخدرات- Teil 1</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; line-height: 1.6; background: #f4f4f4; color: #333; }
+h1 { text-align: center; color: #2c3e50; }
+.quiz-container { background: #FFE5B4; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+.question-text { margin-top: 10px; font-weight: bold; }
+button { display: block; margin: 5px 0; padding: 8px 12px; font-size: 14px; cursor: pointer; border-radius: 5px; border: none; background: #3498db; color: #fff; transition: 0.3s; text-align: right; white-space: pre-line; }
+button:hover:not(.disabled) { background: #2980b9; }
+button.disabled { background: #bdc3c7; cursor: default; }
+.correct { background-color: #2ecc71 !important; color: #fff !important; }
+.wrong { background-color: #e74c3c !important; color: #fff !important; }
+#show-result { margin-top: 20px; background: #2ecc71; color: #fff; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+#result-container { display: none; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Lesen B2 -المخدرات- Teil 1</h1>
+
+<div id="quiz-area"></div>
+<button id="show-result">إظهار النتيجة والتصحيح</button>
+
+<div id="result-container">
+    <h2>نتيجتك</h2>
+    <p id="score"></p>
+</div>
+
+<script>
+const quiz = [
+    {
+        text: `Wie wollen wir von anderen gesehen werden? Von unserer Schokoladenseite natürlich. Aber es gibt Menschen, die haben keine. Eine Frau mit schiefer Nase mag sich weder im Profil noch frontal zeigen. "Die Nase", so der plastische Chirurg Professor Henrik Menke, "sitzt mitten im Gesicht - so banal das klingt. Zu große Abweichungen von der Norm beeinträchtigen den ganzen Menschen". Der Chirurg. der an der Wiesbadener Wilhelm-Fresenius-Klinik eine Abeteilung für ästhetische Chirurgie leitet, lehnt es ab. am Mängelwesen Mensch alles chirurgisch Machbare auszuführen. Keinem unter 18 würde er die Nase operieren - es sei denn, sie ist durch einen Unfall oder eine Krankheit verunstaltet. Menke: "Wenn ich die Probleme nachvollziehen kann, die junge Leute mit ihrer Nase haben, werde ich in allen Details mit den Patienten besprechen, was getan werden kan, lehne es aber ab. mit Videoanimation zu arbeiten. Damit kann ich zwar alles machen, jedes gewünschte Resultat herbeizauber. Die Realität ist aber eine andere. Aus diesem Grund hat es der Gesetzgeber zurecht untersagt, mit Vorher-nachher-Bildern zu arbeiten`,
+        options: [
+            "a) Doping für Drogenspürhunde",
+            "b)   Durch den Geruchssinn die Welt neu erfahren",
+            "c) Elefanten mit dem feinsten Näschen",
+            "d)  Erst schmecken, dann riechen ",
+            "e)   Mit vierbeinigen Spürnasen gegen den Drogenschmuggel ",
+            "f) Nasenkorrektur für jedermann ",
+            "g)   Neue Therapie für Allergikernasen ",
+            "h)   Schönheitsoperationen nicht um jeden Preis",
+            "i)  Selbstreinigung für unser Riechorgan",
+            "j) Tierische Riechorgane - unterschiedLich ausgeprägt"
+        ],
+        answer: 7
+    },
+    {
+        text: ` Der Riechsinn ist unser ursprünglichster Sinn - sagt Matthias Schenk vom Schloss Freudenberg. Wer ihn
+schärfen will, ist im dort unterbrachten "Erfahrungsfeld der Sinne" an der richtigen Adresse: Sieben Stationen
+befassen sich mit dem Riechvermögen.
+Ob klein oder groß, dick oder schmal - auch wenn manch einer die Form seiner Nase schon mal verflucht hat,
+ohne sie können wir nicht sein.
+"Es entsteht eine neue Welt, sogar ein ganz neuer Kosmos, wenn man sich mit der Nase beschäftigt", weiß
+Matthias Schenk. Sein "Erfahrungsfeld der Sinne" wird täglich von rund 400 Gästen besucht. An 140 Stationen
+im Gemäuer und im parkähnlichen Außenbereich lässt es sich bewusst fühlen, hören, sehen, riechen und
+schmecken. Der Nase kommt im "Erfahrungsfeld der Sinne" eine zentrale Rolle zu. Schließlich, so Schenk, sei
+der Geruchssinn gehirngeschichtlich der älteste Sinn. "Er ist ein Ur-Sinn, der uns mit allen Tieren verbindet".
+Gestützt wird diese Aussage dadurch, dass beispielsweise Säuglinge ihre Mutter riechen, bevor sie sie sehen
+und hören.`,
+        options: [
+            "a) Doping für Drogenspürhunde",
+            "b)   Durch den Geruchssinn die Welt neu erfahren",
+            "c) Elefanten mit dem feinsten Näschen",
+            "d)  Erst schmecken, dann riechen ",
+            "e)   Mit vierbeinigen Spürnasen gegen den Drogenschmuggel ",
+            "f) Nasenkorrektur für jedermann ",
+            "g)   Neue Therapie für Allergikernasen ",
+            "h)   Schönheitsoperationen nicht um jeden Preis",
+            "i)  Selbstreinigung für unser Riechorgan",
+            "j) Tierische Riechorgane - unterschiedLich ausgeprägt"
+        ],
+        answer: 1
+    },
+    {
+        text: `Mit Drogen kennt sich Falko aus. Der sechs Jahre alte Schäferhund sucht für den Zoll nach Kokain, Haschisch und
+Heroin. Bis zu vier Kofferladungen, meist aus Südamerika, Afrika und Südostasien, beschnüffelt der Vierbeiner am
+Tag. Rund 300 Mal in der Minute atmet er dabei ein und aus - ein wahrer Nasenmarathon.
+Hunde riechen bis zu eine Million mal besser als Menschen. Hat der Mensch fünf Millionen Riechzellen, so sind es bei
+einem Schäferhund 220 Millionen. Grundsätzlich gilt: Je länger die Hundeschnauze, desto besser das
+Geruchsvermögen. Schnüffler wie Falko können "stereo" riechen, das heißt, ihre Nase kann zwischen rechts und links
+unterscheiden. Spürhunde erkennen deshalb auch die Richtung eines Geruchs.
+Doch die beste Hundenase nutzt nichts, wenn sie nicht geschult wird. So lernen Drogenspürhunde in jungen Jahren,
+wie sei sogenannte weiche und harte Drogen finden. Werden bei der Ausbildung noch alle Drogen zusammengepackt,
+so schafft es Falko, sie beim Kofferschnüffeln dann einzeln wahrzunehmen. Bis zu zehn Jahre können Spürhunde des Zolls arbeiten, ehe sie samt ihrer Nase in den verdienten Hunde-Ruhestand gehen dürfen.`,
+        options: [
+            "a) Doping für Drogenspürhunde",
+            "b)   Durch den Geruchssinn die Welt neu erfahren",
+            "c) Elefanten mit dem feinsten Näschen",
+            "d)  Erst schmecken, dann riechen ",
+            "e)   Mit vierbeinigen Spürnasen gegen den Drogenschmuggel ",
+            "f) Nasenkorrektur für jedermann ",
+            "g)   Neue Therapie für Allergikernasen ",
+            "h)   Schönheitsoperationen nicht um jeden Preis",
+            "i)  Selbstreinigung für unser Riechorgan",
+            "j) Tierische Riechorgane - unterschiedLich ausgeprägt"
+        ],
+        answer: 4
+    },
+    {
+        text: `Beim Menschen ist das Sehen der Sinn Nummer eins, gefolgt vom Hören und an dritter Stelle dem Riechen. Ganz anders sieht es bei vielen Tieren aus, zum Beispiel bei Hunden. "Ein Hund, der nicht sehen kann, ist wie ein Mensch ohne Geruch - das ist nicht schön, aber auch nicht dramatisch", sagt Ralf Spangenberg, Tierarzt aus Ingelheim. Zum Vergleich: Während die Riechschleimhaut des Menschen rund fünf Quadratzentimeter misst, bringt es der Hund auf 85 Quadratzentimeter und mehr. "Hunde sind Riechweltmeister", bringt es der Tierarzt auf den Punkt.
+Nicht die beste, dafür die längste Nase der Welt hat der Elefant. "Das Riechen ist allerdings Nebensache - beim Elefanten ist die Nase zum Werkzeug geworden". Er kann damit Baumstämme umschlingen und schleppen, die Nase kann als Rüsseldusche genutzt werden - und natürlich als Esswerkzeug.
+Interessant sind auch die Nasen der Spinnen. Deren Riechorgane stecken in den Beinen. "Da sind sie ganz nah an den Dingen dran", erklärt Spangenberg. Wiederum anders verhält es sich bei Schlangen: "Sie nehmen über die Zunge Gerüche auf". Und damit nicht genug: Weil die Zunge gespalten ist, können sie auch rechts und links unterscheiden - und genau die Richtung bestimmen, in der sie ihre Beute finden. Auch die scheinbar nasenlosen Fische können riechen.
+"Haie zum Beispiel riechen und schmecken Blut über Kilometer", so Spangenberg..`,
+        options: [
+             "a) Doping für Drogenspürhunde",
+            "b)   Durch den Geruchssinn die Welt neu erfahren",
+            "c) Elefanten mit dem feinsten Näschen",
+            "d)  Erst schmecken, dann riechen ",
+            "e)   Mit vierbeinigen Spürnasen gegen den Drogenschmuggel ",
+            "f) Nasenkorrektur für jedermann ",
+            "g)   Neue Therapie für Allergikernasen ",
+            "h)   Schönheitsoperationen nicht um jeden Preis",
+            "i)  Selbstreinigung für unser Riechorgan",
+            "j) Tierische Riechorgane - unterschiedLich ausgeprägt"
+        ],
+        answer: 9
+    },
+    {
+        text: `Niesen ist eine Reaktion auf die Umwelt. Mal kitzelt Staub die Nase, mal reizt ein chemischer Stoff
+oder ein anderer Fremdkörper in der Luft unser Riechorgan. Sogar grelles Licht kann durch die
+Verbindung der Gesichtsnerven zum Niesen führen. Unwillkürlich wird ein Reflex ausgelöst, der
+die Nase "säubern" soll. Es kommt zu einem explosionsartigen Ausstoßen der Luft durch die Nase
+- dem Niesen.
+Allergiker niesen oft serienweise, bis der letzte Reiz aus der Nase entfernt ist. Auf die
+Reizmeldung hin holt der Körper tief Luft - bis die Lungen maximal gefüllt sind. Dann wird der
+Atem kurz angehalten. Und schließlich stößt der Körper in Sekundenschnelle die eingeatmete Luft
+wieder aus. Dabei kann diese leicht eine Geschwindigkeit von 150 bis 160 Stundenkilometern
+erreichen.
+Lautlos geht das Niesen selten vonstatten. Das "Ha" - oft gleich mehrfach vor dem befreienden
+"Tschi" hervorgestoßen - entsteht, weil beim Einatmen die Stimmbänder aufgemacht werden.
+Beim "Tschi" wird die Luft dann wieder ausgestoßen. Der Laut entsteht, weil gleichzeitig die Zunge
+hinter die Vorderzähne gepresst wird. Denn der Körper will, dass möglichst viel Luft durch die
+Nase und möglichst wenig durch den Mund entweicht, daher verschließt die Zunge der Luft
+teilweise den Weg.`,
+        options: [
+            "a) Doping für Drogenspürhunde",
+            "b)   Durch den Geruchssinn die Welt neu erfahren",
+            "c) Elefanten mit dem feinsten Näschen",
+            "d)  Erst schmecken, dann riechen ",
+            "e)   Mit vierbeinigen Spürnasen gegen den Drogenschmuggel ",
+            "f) Nasenkorrektur für jedermann ",
+            "g)   Neue Therapie für Allergikernasen ",
+            "h)   Schönheitsoperationen nicht um jeden Preis",
+            "i)  Selbstreinigung für unser Riechorgan",
+            "j) Tierische Riechorgane - unterschiedLich ausgeprägt"
+        ],
+        answer: 8
+    }
+];
+
+const quizArea = document.getElementById("quiz-area");
+let userAnswers = Array(quiz.length).fill(null);
+
+quiz.forEach((teil, index) => {
+    const container = document.createElement("div");
+    container.className = "quiz-container";
+
+    const textEl = document.createElement("p");
+    textEl.innerText = teil.text;
+    container.appendChild(textEl);
+
+    teil.options.forEach((opt, oIndex) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = (e) => {
+            const allBtns = e.target.parentElement.querySelectorAll("button");
+            allBtns.forEach(b => {
+                b.classList.remove("disabled");
+                b.disabled = false;
+            });
+
+            userAnswers[index] = oIndex;
+            e.target.classList.add("disabled");
+            e.target.disabled = true;
+        };
+        container.appendChild(btn);
+    });
+
+    quizArea.appendChild(container);
+});
+
+document.getElementById("show-result").onclick = () => {
+    let score = 0;
+    quiz.forEach((teil, index) => {
+        const correct = teil.answer;
+        const selected = userAnswers[index];
+        const container = quizArea.children[index];
+        const buttons = container.querySelectorAll("button");
+
+        buttons.forEach((btn, oIndex) => {
+            btn.disabled = true;
+            if(oIndex === correct) btn.classList.add("correct");
+            if(selected === oIndex && selected !== correct) btn.classList.add("wrong");
+        });
+
+        if(selected === correct) score++;
+    });
+
+    document.getElementById("score").innerText = `النقاط: ${score*5} / 25`;
+    document.getElementById("result-container").style.display = "block";
+};
+</script>
+</body>
+</html>
+<h1>Lesen B2 -التغليف - Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       Verpackungen im Supermarkt: Geht's auch
+ohne?
+Auf dem Weg zum Supermarkt klappern bei manchen Kunden im Ruhrpott und in
+Baden-Württemberg seit kurzem die Plastikdosen in den Einkaufstaschen. Noch sind sie leer, denn
+die Kunden können sich nun a n der Frischetheke Wurst und Käse in die mitgebrachte Dose packen
+lassen. Dieser Trend, der inzwischen auch von konventionellen Supermärkten aufgegriffen wird,
+wurde von den sogenannten "Unverpackt-Läden" angestoßen, in denen man Lebensmittel in eigene
+Behälter füllen kann. Mittlerweile gibt es mehr als 50 dieser vollständig verpackungsfreien Geschäfte,
+in Deutschland meist in den Großstädten. Doch noch ist der Einkauf in diesen Läden oft teurer, d a die
+Händler nicht zu den gleichen günstigen Konditionen einkaufen können wie die Großmärkte. Der
+Vorteil: Die Waren sind meist bio und tragen unverpackt zur Reduzierung des Plastikmülls bei.
+Außerdem nimmt man für gewöhnlich nur so viel mit, wie man tatsächlich braucht, und verschwendet
+weniger Lebensmittel. Dieses Konzept interessiert zwar immer mehr Leute, die gerne ihren täglichen
+Müll verringern würden. Für viele sind Aufwand und Kosten aber bisher noch zu hoch.
+Also beginnt der Verzicht auf Plastik i m Kleinen. Von einer Dokumentation über einen
+Unverpackt-Laden in Berlin hat sich auch Kaufmann Dieter Hieber inspirieren lassen.
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1)Unverpackte Waren werden</p>
+    <button data-correct="false">a)in Großmärkten zu günstigen Bedingungen verkauft.</button>
+    <button data-correct="false">b)  nur in speziellen Lädern verkauft.</button>
+    <button data-correct="true">c) von den Kunden meist vollständig verbraucht.</button>
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2)Supermarktinhaber Dieter Hieber </p>
+    <button data-correct="false">a) konnte seine Angestellten sofort mit seinen Ideen begeistern..</button>
+    <button data-correct="true">b) möchte mehr umweltfreundliche Verpackungen verwenden.</button>
+    <button data-correct="false">c)will in seinen Supermärkten auf Einwegverpackungen ganz verzichten.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3)  Die Verwendung von Frischhaltedosen in Supermärkten</p>
+    <button data-correct="false">a) ist eigentlich aus hygienischen Gründen verboten.</button>
+    <button data-correct="true">b)könnte eine praktikable Möglichkeit sein, Müll zu vermeiden</button>
+    <button data-correct="false">c) wird genau durch gesetzliche Vorgaben geregelt.</button>
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)  Hiebers Angebot, Mehrwegbehälter zu nutzen,</p>
+    <button data-correct="false">a)  ist nun dank eines Bonussystems erfolgreicher.</button>
+    <button data-correct="false">b) nehmen Kunden auch bei spontanen Einkäufen an.</button>
+    <button data-correct="true">c)rief allgemeine Zustimmung hervor.</button>
+
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5) Das verpackungsfreie Einkaufen wird</p>
+    <button data-correct="false">a) bald in allen Supermärkten Realität sein.</button>
+    <button data-correct="false">b)künftig von allen Verbrauchern genutzt werden.</button>
+    <button data-correct="true">c)  sich nur langsam durchsetzen.</button>
+
+
+    <p class="feedback"></p>
+</div>
+
+<!-- زر النتيجة النهائية -->
+<div style="background:#fff;padding:20px;margin-top:20px;border-radius:8px;">
+    <button id="show-result-2">إظهار النتيجة النهائية للتمرين 2</button>
+    <p id="score-2" style="font-weight:bold;"></p>
+</div>
+
+<script>
+document.querySelectorAll(".quiz-container").forEach(container => {
+    container.querySelectorAll("button[data-correct]").forEach(btn => {
+        btn.onclick = () => {
+            const siblings = btn.parentElement.querySelectorAll("button[data-correct]");
+            siblings.forEach(s => s.classList.remove("selected"));
+            btn.classList.add("selected");
+        };
+    });
+});
+
+document.getElementById("show-result-2").onclick = function() {
+    const correctButtons = document.querySelectorAll('.quiz-container button[data-correct="true"]');
+    const allButtons = document.querySelectorAll('.quiz-container button[data-correct]');
+    let score = 0;
+
+    correctButtons.forEach(btn => {
+        if (btn.classList.contains("selected")) {
+            score++;
+        }
+    });
+
+    allButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.correct === "true") {
+            btn.style.backgroundColor = "lightgreen";
+        } else if (btn.classList.contains("selected") && btn.dataset.correct === "false") {
+            btn.style.backgroundColor = "#ff7f7f";
+        }
+    });
+
+    const total = correctButtons.length;
+    document.getElementById("score-2").textContent = `النقاط: ${score * 5} / ${total * 5}`;
+};
+</script>
+
+<div id="quiz-area-3"></div>
+</div>
+<body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+</script>
+</body>
+</html>
+<h1>Lesen B2 -العائلة - Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       Familienglück oder Generationskonflikte?
+In der öffentlichen Beschreibung kennt man die Familie oft als Problemzone. Bestsellerautoren suggerieren der Öffentlichkeit, Eltern seien zum Erziehen heute kam noch in der Lage; Berichte über steigende Scheidungsraten, Verwahrlosung und Jugendkriminalität verstärken ebenfalls den Eindruck, um die Familien sei es nicht gut bestellt. Tatsächlich hat sich Erziehung in den letzten Jahrzehnten grundlegend gewandelt. In vielerlei Hinsicht allerdings eher zum Guten als zum Schlechten. Wie lebt es sich heute in der Familie? Ausgesprochen gut, in den meisten Fällen sogar recht kuschelig. Das legen zumindest Umfragen und Statistiken über die Familienwirklichkeit nahe. Sie zeigen ein erfreulich positives Bild, nach dem sich die Familie in den vergangenen Jahrzehnten sehr gut entwickelt hat. Das gilt für die materiellen Bedingungen, in denen die meisten Eltern und Kinder heute leben, wie auch für das Ansehen, das die Familie in der Gesellschaft genießt. Den größten Fortschritt habe aber das gemeinsame Zusammenleben gemacht, sagen Experten: "Es gibt kaum noch wirkliche Konflikte zwischen den Generationen." Dass heute 67 Prozent der 16- bis 29-Jährigen angeben, sie hätten eine glückliche Kindheit, während es bei den über 60-Jährigen nur 50 Prozent sind, kann zwar sicher nicht nur auf den Wandel der Erziehung zurückgeführt werden. Schließlich war die Kindheit vieler von ihnen noch von Krieg und Not geprägt, während die Jüngeren in Wohlstand und Sicherheit aufwuchsen. Aber fast alle Jugendlichen geben heute an, dass sie ein gutes Verhältnis zu den
+7 Eltern haben. Außerdem orientieren sie sich stark an ihrer Familie.
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1)Etwa die Hälfte der Senioren über 60 gibt an, dass sie</p>
+    <button data-correct="false">a)ihre Kinder strenger erziehen würden.</button>
+    <button data-correct="false">b)  die geänderten Erziehungsmethoden begrüßen.</button>
+    <button data-correct="true">c) als Kind glücklich waren.</button>
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2)Die meisten Jugendlichen. </p>
+    <button data-correct="true">a) verstehen sich mit ihren Eltern gut.</button>
+    <button data-correct="false">b) haben keine Meinung zu Erziehungsfragen</button>
+    <button data-correct="false">c)denken, dass man auch ohne Familie glücklich sein kann.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3) Heute gibt es zwischen Eltern und Kindern.</p>
+    <button data-correct="false">a)  Konflikte wegen unterschiedlicher Werte.</button>
+    <button data-correct="true">b)kaum Unterschiede in der Lebensart.</button>
+    <button data-correct="false">c)immer wieder Probleme wegen zu engen Wohnraums.</button>
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)  Mütter haben heute mehr Zeit für ihre Kinder, weil</p>
+    <button data-correct="false">a) sie in der Arbeit weniger Stress haben.</button>
+    <button data-correct="true">b)  Geräte die Hausarbeit leichter machen.</button>
+    <button data-correct="false">c)die Großeltern ihnen Arbeit abnehmen.</button>
+
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5)  In der Öffentlichkeit</p>
+    <button data-correct="false">a) wird der Wandel in der Erziehung nicht wahrgenommen</button>
+    <button data-correct="false">b)ist das Thema Familie nicht interessant.</button>
+    <button data-correct="true">c)  entsteht oft ein falsches Bild der Familie.</button>
+
+
+    <p class="feedback"></p>
+</div>
+
+<!-- زر النتيجة النهائية -->
+<div style="background:#fff;padding:20px;margin-top:20px;border-radius:8px;">
+    <button id="show-result-2">إظهار النتيجة النهائية للتمرين 2</button>
+    <p id="score-2" style="font-weight:bold;"></p>
+</div>
+
+<script>
+document.querySelectorAll(".quiz-container").forEach(container => {
+    container.querySelectorAll("button[data-correct]").forEach(btn => {
+        btn.onclick = () => {
+            const siblings = btn.parentElement.querySelectorAll("button[data-correct]");
+            siblings.forEach(s => s.classList.remove("selected"));
+            btn.classList.add("selected");
+        };
+    });
+});
+
+document.getElementById("show-result-2").onclick = function() {
+    const correctButtons = document.querySelectorAll('.quiz-container button[data-correct="true"]');
+    const allButtons = document.querySelectorAll('.quiz-container button[data-correct]');
+    let score = 0;
+
+    correctButtons.forEach(btn => {
+        if (btn.classList.contains("selected")) {
+            score++;
+        }
+    });
+
+    allButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.correct === "true") {
+            btn.style.backgroundColor = "lightgreen";
+        } else if (btn.classList.contains("selected") && btn.dataset.correct === "false") {
+            btn.style.backgroundColor = "#ff7f7f";
+        }
+    });
+
+    const total = correctButtons.length;
+    document.getElementById("score-2").textContent = `النقاط: ${score * 5} / ${total * 5}`;
+};
+</script>
+
+<div id="quiz-area-3"></div>
+</div>
+<body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Lesen B2 - الرياضة - Teil 3</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 20px; }
+.question { background-color: #ffe0b2; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.question p { margin-bottom: 10px; }
+.question label { display: block; margin-bottom: 5px; cursor: pointer; background-color: #fff; padding: 5px; border-radius: 3px; }
+.question label.selected { background-color: #ddd; }
+.question label.correct { background-color: #c8e6c9; }
+.question label.incorrect { background-color: #ffcdd2; }
+button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background-color: #2196F3; color: #fff; }
+button:hover { background-color: #1976D2; }
+#result-container { margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none; }
+</style>
+</head>
+<body>
+
+<h1>Lesen B2 - الرياضة - Teil 3</h1>
+
+<div id="quiz-area">
+
+<!-- Question 1 -->
+<div class="question" data-correct="3">
+  <h3>Text 1:</h3>
+  <p>Gerlinde Kaltenbrunner
+Die Osterreicherin Gerlinde Kaltenbrunner zählt zu den bekanntesten Bergsteigerinnen der Welt. Als erste Frau hat sie aus eigener Kraft, das heißt ohne Träger und ohne Sauerstoff, alle 14 Achttausender bestiegen. Schon sehr früh entdeckte sie ihre Begeisterung für die Berge ihrer oberösterreichischen Heimat. Ihren ersten Achttausender bestieg sie mit 23 Jahren und seit mehr als zehn Jahren ist sie Profibergsteigerin. In ihrem Vortrag spricht Gerlinge Kaltenbrunner über ihre Erlebnisse und ihre Pläne. über Leidenschaft, Willensstärke, Disziplin und Geduld.
+Höhenbergsteigerin Gerlinde Kaltenbrunner,
+14. Mai, Kulturzentrum, 20.00 Uhr</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 2 -->
+<div class="question" data-correct="0">
+<h3>Text 2:</h3>
+<p>Seniorenwohnhaus "Zur alten Linde"
+Sie möchten sich gerne ehrenamtlich im sozialen Bereich engagieren? Wir bieten Ihnen eine ganze Reihe von Möglichkeiten dazu: Besuchsdienste, Begleitung und Hilfestellung bei Behördenwegen.
+Spazierengehen und vieles mehr. Wenn Sie sich für alte Menschen und ihre Geschichten interessieren, wenn sie Einfühlungsvermögen haben und gerne zuhören, dann füllen Sie doch einfach den Fragebogen aus. Anschließend vereinbaren wir einen Termin für ein Erstgespräch.
+Wir freuen uns auf Ihre Nachricht.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+<!-- Question 3 -->
+<div class="question" data-correct="8">
+<h3>Text 3:</h3>
+<p>Neue Studie erschienen
+Eine neue Studie stellt intensiv betriebenem körperlichem Training kein gutes Zeugnis aus. Dabei hatte die Studie den Aspekte des hohen Gefahrenpotentials und die damit verbundenen Unfallverletzungen bewusst ausgeklammert. Es ging lediglich um die Fragestellung, ob ein Mehr an körperlichem Training auch gesünder sei. Dass regelmäßige Bewegung gesund ist, steht außer Frage. Wer sich täglich körperlich betätigt, senkt sein Risiko für viele Krankheiten wie zum Beispiel Diabetes und Herzerkrankungen. Der Studie zufolge soll extremes Training dieses Risiko allerdings wieder erhöhen.
+Zu den ausführlichen Ergebnissen der Studie gelangen Sie hier.</p>
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+<!-- Question 4 -->
+<div class="question" data-correct="0">
+<h3>Text 4:</h3>
+<p> Historische Fotos für das Stadtjubiläum
+Für die geplante Ausstellung zum bevorstehenden Stadtjubiläum sucht das Kulturamt noch historische Aufnahmen. Dazu werden alle Bürgerinnen und Bürger ganz herzlich gebeten, alte Bilder und Fotos zu Verfügung zu stellen. Von Interesse sind nicht nur geschichtlich relevante Aufnahmen, sondern auch private Bilder, die vom Leben in unserer Stadt erzählen. Weil in diesem Jahr auch der Städtische Sportclub sein 100-jähriges Bestehen feiert, soll es eine eigene Bilderabteilung geben, die historischen Sportveranstaltungen gewidmet ist. Der Termin und der Ort, zu dem Sie ihre Erinnerungsstücke zur Sichtung bringen können, werden noch bekannt gegeben.</p>
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 5 -->
+<div class="question" data-correct="6">
+<h3>Text 5:</h3>
+<p>Nervenkitzel pur: Bungee-Jumping
+Wir bieten euch unvergessliche Erlebnisse rund um die Extremsportart Bungee-Jumping. In einer traumhaften Landschaft, mehr als 100 Meter über dem Wasser, verschaffen wir euch den ultimativen Kick! im Sommer haben wir wieder täglich von Dienstag bis Sonntag jeweils ab Mittag geöffnet - geeignetes Wetter vorausgesetzt. Für Sprünge am Tag ist eine Reservierung nicht zwingend notwendig, aber besonders bei Schönwetter empfehlenswert. Im August bieten wir auch zwei Nachtsprungtermine an. Für diese müsst ihr mindestens sechs Personen sein und euch auch verbindlich anmelden. Hier geht es zur Terminreservierung. Weitere Infos zu Preisen, Lage und Anfahrt gibt es hier..</p>
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 7 -->
+<div class="question" data-correct="0">
+<h3>Text 6:</h3>
+<p>Freiwillige Feuerwehr
+Die Freiwilligen Feuerwehren rücken nicht nur an, wenn es brennt, sondern vermitteln auch Wissenswertes zum Thema Brandschutz. Gemeinsam mit Pädagogen hat unsere Freiwillige Feuerwehr ein Programm entwickelt, mit dem sie das Bewusstsein der Kinder und Jugendlichen für das Thema Sicherheit und Gefahrenvermeidung schärfen möchte. Im Rahmen dieses Projektes wurden gemeinsam mit Pädagogen und Pädagoginnen besondere Arbeitsunterlagen für Trainingseinheiten an Bildungsstätten vorbereitet. Interessierte Schulen und Kindergärten haben noch bis Ende April die Möglichkeit, sich zu dem training anzumelden.
+Tel.: 0677-4567489</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 8 -->
+<!-- Text 7 -->
+<div class="question" data-correct="2">
+<h3>Text 7:</h3>
+<p>Spektakuläre Feuerwehrübung
+Übung für den Ernstfall: Gemeinsam mit anderen Einsatzorganisationen veranstaltete die örtliche Feuerwehr eine besonders eindrucksvolle Einsatzübung. Dabei wurde simuliert, dass sich bei einer Führung durch das Rathaus ein Unfall im Turm ereignet und mehrere schwerverletzte Menschen geborgen werden müssen. Nach der Erstversorgung durch einen Notarzt in schwindelnder Höhe gelang es, die angeblichen Schwerverletzten über die Drehleiter zu bergen. Hier der Film des spektakulären Einsatzes.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="1">
+<h3>Text 8:</h3>
+<p>Helfer und Helferinnen gesucht
+Für unseren Halbmarathon am 20. Juli suchen wir noch Freiwillige, die uns bei der Benefizveranstaltung unterstützen möchten. Es gibt viele Bereiche, in denen ihr uns helfen könnt: vom Aufbau von Zuschauerbarrieren über Streckensicherung und Startnummernausgabe bis zum Einsatz an den Verpflegungsposten - jede helfende Hand ist uns herzlich willkommen. Die Veranstaltung dient einem guten Zweck. Die Startgelder und 10 Prozent der Einnahmen aus der Gastronomie gehen an gemeinnützige Vereine unserer Stadt. Anmelden könnt ihr euch auf der Webseite der Stadtverwaltung unter Veranstaltungen/ Halbmarathon/ Freiwillige..</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+<!-- Question 9 -->
+<div class="question" data-correct="0">
+<h3>Text 9:</h3>
+<p>Märchenwanderung für Kinder von 8 bis 12 Jahren
+Wir wandern entlang des Märchenwanderwegs, der durch eine abwechslungsreiche Landschaft führt, mit herrlicher Aussicht auf die Berge. Am Ende des Weges gelangen wir zu einem Wildgehege. Was ihr braucht: feste Schuhe, bei unbeständigen Wetter einen Regenschutz (bitte keine Schirme) und Kleidung. die ruhig schmutzig werden darf.
+Treffpunkt: vor der Kirche, um 10.00 Uhr.
+Dauer: 4 Stunden (Wander- und Erzählzeit).
+Teilnahmegebühr: 17 Euro inklusive Mittagessen.
+Leitung: Märchentante Gerlinde, unterstützt von zwei freiwilligen Helferinnen. Wir wandern ohne Eltern oder Begleitpersonen. </p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="4">
+<h3>Text 10:</h3>
+<p>Aktion "Sauberes Grün"
+Die Aktion "Sauberes grün" findet dieses Jahr nicht wie bisher an einem einzigen Tag statt, sondern dauert gleich drei Tage. Wir rufen Kindergärten, Schulen und Vereine dazu auf, sich auch dieses Jahr wieder zahlreich an unserer gemeinnützigen Putzaktion zu beteiligen. Ausgerüstet mit Handschuhen und Säcken, werden die Teilnehmerinnen und Teilnehmer Grünflächen, Parks und Spielplätze in der Stadt säubern. Auch Einzelpersonen sind herzlich willkommen! Am Samstag gibt es dann wieder das große Abschlussfest.
+Unsere jährliche Aktion für eine saubere Stadt, dieses Jahr vom 2. bis 4. Mai.
+Anmeldungen bei den städtischen Reinigungsbetrieben: 0240-191980..</p>
+
+    <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+
+<!-- Question 10 -->
+<div class="question" data-correct="7">
+<h3>Text 11: </h3>
+<p>Tag der offenen Tür in der städtischen Bücherei
+Zum Anlass des Welttags des Buches am 23 April möchten wir uns ganz den jungen Lesern widmen.
+Unser Kinderprogramm umfasst auch spannende Lesungen, für die wir noch Freiwillige unter achtzehn suchen. Nicht Lehrer oder Eltern, sondern junge Menschen sollen den ganz Kleinen aus alten und neuen Kinderbüchern vorlesen.
+Wenn du gerne (vor)liest, dann bist du am 23. April bei uns genau richtig! Schick uns einfach deine Daten und einen Lesevorschlag per Mail an: info@buecherei-stadt.com
+Übrigens: Als kleine Belohnung darfst du dich bei unserem Bücher-Flohmarkt bedienen!.</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- Question 12 -->
+<div class="question" data-correct="10">
+<h3>Text 12:</h3>
+<p>150 Jahre Stadtfeuerwehr
+Zum Jubiläum "150 Stadtfeuerwehr" laden die Feuerwehr und Katastrophenschutz zu einer Leistungsschau. Zu besichtigen: das "brandneue" Löschfahrzeug, das auch dank der großzügigen Unterstützung von Sponsoren angeschafft werden konnte. Weiter: einige abenteuerliche Bergungen durch aktive Mitglieder der Freiwilligen Feuerwehr. Dann eine spektakuläre Löschaktion. Und zum Schluss: Grillfeuer für alle!
+Wann? Samstag 23. Juli ab 16.00 Uhr, am alten Messegelände.
+Die Freiwillige Feuerwehr hofft auf großes Interesse!</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Ein Freund von Ihnen möchte gerne bei einer Sportveranstaltung mitarbeiten.</label>
+  <label><input type="radio" name="q1" value="2">  Sie interessieren sich für Videos von besonderen Rettungseinsätzen.</label>
+  <label><input type="radio" name="q1" value="3">   Sie möchten mehr über die psychischen Aspekte von Klettersport erfahren.</label>
+  <label><input type="radio" name="q1" value="4">   Sie möchten mithelfen, ihre Stadt schöner zu machen.</label>
+  <label><input type="radio" name="q1" value="5">  Ihr Vater plant, eine Familienchronik zu schreiben.</label>
+  <label><input type="radio" name="q1" value="6">Sie möchten einem Freund ein besonderes Sporterlebnis schenken. </label>
+  <label><input type="radio" name="q1" value="7">  Ihre sechzehnjährige Cousine beschäftigt sich gerne mit kleinen Kindern</label>
+  <label><input type="radio" name="q1" value="8">Sie suchen Informationen zu den gesundheitlichen Auswirkungen von Sport.</label>
+  <label><input type="radio" name="q1" value="9">  Sie suchen Informationen über eine Versicherung gegen Sportverletzungen.</label>
+  <label><input type="radio" name="q1" value="10"> Ihr kleiner Bruder möchte einmal ein Feuerwehrauto aus der Nähe sehen.</label>
+</div>
+
+<!-- باقي الصفحة كاملة -->
+
+<button id="checkAnswers">Ergebnisse anzeigen</button>
+
+<script>
+document.getElementById("checkAnswers").addEventListener("click", function() {
+  const questions = document.querySelectorAll(".question");
+
+  questions.forEach(q => {
+    const correctValue = q.dataset.correct;
+    const inputs = q.querySelectorAll("input[type='radio']");
+
+    inputs.forEach(input => {
+      const label = input.parentElement;
+      label.style.backgroundColor = ""; // نحيد أي لون قديم
+
+      // ✅ إذا الجواب هو الصحيح، نوليه أخضر (سواء اختار المستخدم أو لا)
+      if (input.value === correctValue) {
+        label.style.backgroundColor = "lightgreen";
+      }
+
+      // ❌ إذا المستخدم اختار جواب خاطئ، نوليه أحمر
+      if (input.checked && input.value !== correctValue) {
+        label.style.backgroundColor = "lightcoral";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
